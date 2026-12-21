@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/png" href="../assets/img/logo-mark.png">
+  <title>Buat Proyek · Sahlan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-page="buat">
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="logo" href="dashboard.html">
+        <img class="logo__mark" src="../assets/img/logo-mark.png" alt="">
+        <span class="logo__text">Sahlan</span>
+      </a>
+      <nav class="topbar__nav" aria-label="Menu klien">
+        <a href="dashboard.html" data-nav="dashboard">Dashboard</a>
+        <a href="buat-proyek.html" data-nav="buat">Buat Proyek</a>
+      </nav>
+      <div class="topbar__user">
+        <button type="button" class="theme-btn" data-theme-toggle title="Ganti ke mode gelap" aria-label="Ganti ke mode gelap">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+        </button>
+        <button type="button" class="avatar" data-avatar title="Ganti foto profil" aria-label="Ganti foto profil"></button>
+        <span data-user="nama"></span>
+        <button type="button" class="btn btn--ghost btn--sm" id="logoutBtn">Keluar</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <a class="back-link" href="dashboard.html">← Kembali ke dashboard</a>
+    <div class="page-head">
+      <div>
+        <p class="eyebrow">Proyek baru</p>
+        <h1>Ceritain kebutuhanmu</h1>
+        <p class="muted">Makin jelas ceritanya, makin pas penawaran yang kamu dapat.</p>
+      </div>
+    </div>
+
+    <div class="layout-2">
+      <form id="projectForm" class="card card--flat" novalidate>
+        <div id="formAlert" class="alert" role="alert" hidden></div>
+
+        <!-- 1. Tentang proyek -->
+        <fieldset class="form-section">
+          <legend class="form-section__title"><span class="step">1</span> Tentang proyek</legend>
+
+          <div class="field">
+            <label for="judul">Judul proyek</label>
+            <input class="input" id="judul" type="text" maxlength="80" placeholder="cth. Website toko online untuk usaha roti">
+            <div class="field__foot">
+              <p class="field__error"></p>
+              <p class="counter" id="judulCounter">0/80</p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="kategori">Jenis proyek</label>
+            <select class="input" id="kategori" required>
+              <option value="" disabled selected>Pilih jenis proyek</option>
+              <option>Website profil usaha</option>
+              <option>Toko online / katalog produk</option>
+              <option>Sistem kasir & stok</option>
+              <option>Sistem pemesanan / reservasi</option>
+              <option>Halaman promosi</option>
+              <option>Aplikasi / sistem lainnya</option>
+              <option>Belum tahu, butuh konsultasi</option>
+            </select>
+            <p class="field__error"></p>
+          </div>
+
+          <div class="field">
+            <label for="deskripsi">Kamu butuh apa?</label>
+            <textarea class="input" id="deskripsi" maxlength="1000" placeholder="Ceritain pakai bahasa sehari-hari aja:
+• Usahamu jualan apa?
+• Website/aplikasinya buat apa, dan siapa yang bakal pakai?
+• Pelanggan bisa ngapain aja di situ?"></textarea>
+            <div class="field__foot">
+              <p class="field__error"></p>
+              <p class="counter" id="deskripsiCounter">0/1000</p>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="field__label" id="fiturLabel">Fitur yang dibutuhkan <span class="optional">(opsional, boleh lebih dari satu)</span></span>
+            <div class="chips" role="group" aria-labelledby="fiturLabel">
+              <label class="chip"><input type="checkbox" name="fitur" value="Halaman profil usaha"><span>Halaman profil usaha</span></label>
+              <label class="chip"><input type="checkbox" name="fitur" value="Katalog produk"><span>Katalog produk</span></label>
+              <label class="chip"><input type="checkbox" name="fitur" value="Tombol pesan WhatsApp"><span>Tombol pesan WhatsApp</span></label>
+              <label class="chip"><input type="checkbox" name="fitur" value="Keranjang & checkout"><span>Keranjang & checkout</span></label>
+              <label class="chip"><input type="checkbox" name="fitur" value="Pembayaran online"><span>Pembayaran online</span></label>
+              <label class="chip"><input type="checkbox" name="fitur" value="Fitur login"><span>Fitur login</span></label>
+              <label class="chip"><input type="checkbox" name="fitur" value="Halaman pengelola (admin)"><span>Halaman pengelola (admin)</span></label>
+              <label class="chip"><input type="checkbox" name="fitur" value="Laporan"><span>Laporan</span></label>
+              <label class="chip"><input type="checkbox" name="fitur" value="Galeri foto"><span>Galeri foto</span></label>
+              <label class="chip"><input type="checkbox" name="fitur" value="Peta lokasi"><span>Peta lokasi</span></label>
+              <label class="chip"><input type="checkbox" name="fitur" value="Form kontak"><span>Form kontak</span></label>
+              <label class="chip"><input type="checkbox" name="fitur" value="Enak dibuka di HP"><span>Enak dibuka di HP</span></label>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- 2. Budget & waktu -->
+        <fieldset class="form-section">
+          <legend class="form-section__title"><span class="step">2</span> Budget & waktu</legend>
+
+          <span class="field__label">Kisaran budget</span>
+          <div class="presets" id="presets">
+            <button type="button" class="tab" data-min="500000" data-max="1000000">&lt; Rp1 jt</button>
+            <button type="button" class="tab" data-min="1000000" data-max="3000000">Rp1–3 jt</button>
+            <button type="button" class="tab" data-min="3000000" data-max="5000000">Rp3–5 jt</button>
+            <button type="button" class="tab" data-min="5000000" data-max="10000000">Rp5–10 jt</button>
+            <button type="button" class="tab" data-min="10000000" data-max="20000000">&gt; Rp10 jt</button>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="budgetMin">Minimal</label>
+              <div class="input-prefix">
+                <span>Rp</span>
+                <input class="input" id="budgetMin" type="text" inputmode="numeric" placeholder="1.000.000">
+              </div>
+              <p class="field__error"></p>
+            </div>
+            <div class="field">
+              <label for="budgetMax">Maksimal</label>
+              <div class="input-prefix">
+                <span>Rp</span>
+                <input class="input" id="budgetMax" type="text" inputmode="numeric" placeholder="3.000.000">
+              </div>
+              <p class="field__error"></p>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="deadline">Kapan harus jadi?</label>
+              <input class="input" id="deadline" type="date">
+              <p class="field__hint">Minimal 3 hari dari sekarang.</p>
+              <p class="field__error"></p>
+            </div>
+            <div class="field">
+              <label for="referensi">Contoh website yang kamu suka <span class="optional">(opsional)</span></label>
+              <input class="input" id="referensi" type="url" inputmode="url" placeholder="cth. websiteyangkamusuka.com">
+              <p class="field__error"></p>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="form-actions">
+          <a class="btn btn--ghost" href="dashboard.html">Batal</a>
+          <button type="submit" class="btn btn--primary" id="submitBtn">Posting proyek</button>
+        </div>
+      </form>
+
+      <aside class="side-sticky">
+        <div class="card card--flat">
+          <h2>Tips biar dapat penawaran terbaik</h2>
+          <ul class="tips">
+            <li>Ceritain siapa pelangganmu dan mereka mau ngapain di website-mu.</li>
+            <li>Kasih contoh website yang kamu suka biar ada gambaran.</li>
+            <li>Budget yang masuk akal bikin programmer yang jago lebih tertarik.</li>
+            <li>Nggak paham istilah teknis? Santai, ceritain aja kebutuhanmu.</li>
+          </ul>
+        </div>
+        <div class="alert alert--info" style="margin:0">
+          <strong>Posting proyek gratis.</strong> Kamu baru bayar setelah milih programmer, dan uangnya kami simpan dulu sampai kerjaannya beres.
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script src="../js/auth.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/data.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/foto-profil.js"></script>
+  <script src="../assets/vendor/motion.js"></script>
+  <script src="../assets/vendor/lenis.min.js"></script>
+  <script src="../js/animasi.js"></script>
+  <script src="../js/klien-buat-proyek.js"></script>
+</body>
+</html>

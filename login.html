@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/png" href="assets/img/logo-mark.png">
+  <title>Masuk · Sahlan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="js/tema.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="auth">
+    <button type="button" class="theme-btn" data-theme-toggle title="Ganti ke mode gelap" aria-label="Ganti ke mode gelap">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+    </button>
+    <!-- ===== Panel brand ===== -->
+    <aside class="auth__brand">
+      <div>
+        <a class="logo" href="index.html">
+          <img class="logo__mark" src="assets/img/logo-mark.png" alt="">
+          <span class="logo__text">Sahlan</span>
+        </a>
+      </div>
+
+      <div>
+        <h2 class="brand__headline">Bikin website usahamu bareng programmer lokal yang bisa dipercaya.</h2>
+        <p class="brand__sub">Sahlan bantu kamu ketemu programmer yang sudah dicek. Aman, harga jelas, dan sesuai budget.</p>
+
+        <ul class="brand__features">
+          <li>
+            <span class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+            </span>
+            <div><strong>Programmer sudah dicek</strong><span>Hasil karyanya dicek langsung sama tim Sahlan.</span></div>
+          </li>
+          <li>
+            <span class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/></svg>
+            </span>
+            <div><strong>Harga jelas</strong><span>Bandingin penawaran yang sesuai budget-mu.</span></div>
+          </li>
+          <li>
+            <span class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </span>
+            <div><strong>Uang aman</strong><span>Uangmu baru dikirim ke programmer setelah kamu puas.</span></div>
+          </li>
+        </ul>
+      </div>
+
+      <p class="brand__foot">© 2026 Sahlan · Prototype MVP</p>
+    </aside>
+
+    <!-- ===== Panel form ===== -->
+    <section class="auth__panel">
+      <div class="auth__card">
+        <h1 class="auth__title">Masuk ke Sahlan</h1>
+        <p class="auth__subtitle">Halo lagi! Yuk masuk ke akunmu.</p>
+
+        <!-- Akun demo -->
+        <div class="demo">
+          <p class="demo__title">Coba pakai akun demo</p>
+          <div class="demo__grid">
+            <button type="button" class="demo-btn" data-demo="klien.demo@sahlan.id">
+              <span class="role-icon role-icon--klien">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11h16V9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M10 20v-5h4v5"/></svg>
+              </span>
+              <span><strong>Klien UMKM</strong><small>Budi · Roti Santoso</small></span>
+            </button>
+            <button type="button" class="demo-btn" data-demo="programmer.demo@sahlan.id">
+              <span class="role-icon role-icon--programmer">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18l6-6-6-6"/><path d="M8 6l-6 6 6 6"/></svg>
+              </span>
+              <span><strong>Programmer</strong><small>Andi · Fullstack</small></span>
+            </button>
+          </div>
+          <p class="demo__creds">Password akun demo: <code>demo1234</code></p>
+          <p class="demo__creds">Mau mulai demo dari awal lagi? <button type="button" class="link-btn" id="resetDemo">Ulangi demo</button></p>
+        </div>
+
+        <div class="divider">atau masuk dengan email</div>
+
+        <form id="loginForm" novalidate>
+          <div id="loginAlert" class="alert" role="alert" hidden></div>
+
+          <div class="field">
+            <label for="email">Email</label>
+            <input class="input" id="email" name="email" type="email" autocomplete="email" placeholder="nama@email.com">
+            <p class="field__error"></p>
+          </div>
+
+          <div class="field">
+            <div class="field__row">
+              <label for="password">Password</label>
+              <a href="#" id="forgotLink" style="font-size:.8rem">Lupa password?</a>
+            </div>
+            <div class="input-pw">
+              <input class="input" id="password" name="password" type="password" autocomplete="current-password" placeholder="Masukkan password">
+              <button type="button" class="pw-toggle" data-toggle-password="password" aria-pressed="false">Lihat</button>
+            </div>
+            <p class="field__error"></p>
+          </div>
+
+          <div class="field">
+            <label class="check"><input type="checkbox" id="remember"> Ingat saya di perangkat ini</label>
+          </div>
+
+          <button type="submit" class="btn btn--primary btn--block">Masuk</button>
+        </form>
+
+        <p class="auth__switch">Belum punya akun? <a href="daftar.html">Daftar gratis</a></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Dialog konfirmasi -->
+  <dialog class="modal" id="confirmModal" aria-labelledby="modalTitle">
+    <h3 id="modalTitle"></h3>
+    <p id="modalText"></p>
+    <div class="modal__actions">
+      <button type="button" class="btn btn--ghost" id="modalCancel">Batal</button>
+      <button type="button" class="btn btn--primary" id="modalOk">Ya</button>
+    </div>
+  </dialog>
+
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="assets/vendor/motion.js"></script>
+  <script src="assets/vendor/lenis.min.js"></script>
+  <script src="js/animasi.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

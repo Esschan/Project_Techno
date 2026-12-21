@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/png" href="../assets/img/logo-mark.png">
+  <title>Bayar Proyek · Sahlan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-page="bayar">
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="logo" href="dashboard.html">
+        <img class="logo__mark" src="../assets/img/logo-mark.png" alt="">
+        <span class="logo__text">Sahlan</span>
+      </a>
+      <nav class="topbar__nav" aria-label="Menu klien">
+        <a href="dashboard.html" data-nav="dashboard">Dashboard</a>
+        <a href="buat-proyek.html" data-nav="buat">Buat Proyek</a>
+      </nav>
+      <div class="topbar__user">
+        <button type="button" class="theme-btn" data-theme-toggle title="Ganti ke mode gelap" aria-label="Ganti ke mode gelap">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+        </button>
+        <button type="button" class="avatar" data-avatar title="Ganti foto profil" aria-label="Ganti foto profil"></button>
+        <span data-user="nama"></span>
+        <button type="button" class="btn btn--ghost btn--sm" id="logoutBtn">Keluar</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <a class="back-link" id="backLink" href="dashboard.html">← Kembali ke proyek</a>
+    <div id="pageAlert" class="alert" role="alert" hidden></div>
+
+    <div id="payPage" hidden>
+      <div class="page-head">
+        <div>
+          <p class="eyebrow">Pembayaran</p>
+          <h1>Bayar proyek</h1>
+          <p class="muted" id="payProject"></p>
+        </div>
+      </div>
+
+      <form class="layout-2" id="payForm" novalidate>
+        <div class="card card--flat">
+          <h2 id="metodeLabel">Mau bayar pakai apa?</h2>
+          <div class="pay-options" role="radiogroup" aria-labelledby="metodeLabel">
+            <label class="role-card">
+              <input type="radio" name="metode" value="QRIS" checked>
+              <span class="role-card__body">
+                <span class="role-card__check"></span>
+                <span class="role-card__title">QRIS</span>
+                <span class="role-card__desc">Scan sekali pakai aplikasi bank atau e-wallet apa aja.</span>
+              </span>
+            </label>
+            <label class="role-card">
+              <input type="radio" name="metode" value="Transfer bank">
+              <span class="role-card__body">
+                <span class="role-card__check"></span>
+                <span class="role-card__title">Transfer bank</span>
+                <span class="role-card__desc">Bayar lewat nomor virtual account dari bankmu.</span>
+              </span>
+            </label>
+            <label class="role-card">
+              <input type="radio" name="metode" value="E-wallet">
+              <span class="role-card__body">
+                <span class="role-card__check"></span>
+                <span class="role-card__title">E-wallet</span>
+                <span class="role-card__desc">Bayar langsung dari saldo dompet digitalmu.</span>
+              </span>
+            </label>
+          </div>
+          <div class="alert alert--warn" style="margin:20px 0 0">
+            <strong>Ini cuma simulasi.</strong> Nggak ada uang beneran yang dipotong, dan kamu nggak perlu isi data rekening atau kartu.
+          </div>
+        </div>
+
+        <aside class="side-sticky">
+          <div class="card card--flat">
+            <h2>Ringkasan</h2>
+            <dl class="meta-list" id="paySummary"></dl>
+            <button type="submit" class="btn btn--primary btn--block" id="payBtn" style="margin-top:20px"></button>
+          </div>
+          <div class="card card--flat">
+            <h2>Uangmu ke mana?</h2>
+            <ol class="pay-steps">
+              <li>Uangmu masuk ke Sahlan dan kami simpan dulu.</li>
+              <li>Programmer mulai kerja, terus kirim hasilnya.</li>
+              <li>Kamu cek. Belum pas? Minta revisi.</li>
+              <li>Kamu setuju, baru uangnya kami kirim ke programmer.</li>
+            </ol>
+          </div>
+        </aside>
+      </form>
+    </div>
+  </main>
+
+  <script src="../js/auth.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/data.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/foto-profil.js"></script>
+  <script src="../assets/vendor/motion.js"></script>
+  <script src="../assets/vendor/lenis.min.js"></script>
+  <script src="../js/animasi.js"></script>
+  <script src="../js/klien-bayar.js"></script>
+</body>
+</html>
